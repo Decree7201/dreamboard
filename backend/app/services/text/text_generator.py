@@ -293,7 +293,7 @@ class TextGenerator:
           image_request_models.ImageGenerationOperation(
               # Set ID this way to store characters in story_id/images/characters in gcs
               id=f"characters/{character_info.get("character").id}",
-              image_model=image_request_models.GEMINI_3_PRO_IMAGE_MODEL_NAME,
+              image_model=image_request_models.GEMINI_IMAGE_MODEL_NAME,
               image_gen_task="text-to-image",
               prompt=prompt,
               aspect_ratio="16:9",

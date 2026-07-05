@@ -52,7 +52,7 @@ import {
   ImageRequest,
   ImageCreativeDirection,
   ImageGenerationResponse,
-  GEMINI_3_PRO_IMAGE_MODEL_NAME,
+  GEMINI_IMAGE_MODEL_NAME,
   ImageGenerationOperation,
   ImageGenerationRequest,
 } from '../../models/image-gen-models';
@@ -771,7 +771,7 @@ export class SceneBuilderComponent {
 
       const imageGenOperation: ImageGenerationOperation = {
         id: scene.id,
-        image_model: GEMINI_3_PRO_IMAGE_MODEL_NAME,
+        image_model: GEMINI_IMAGE_MODEL_NAME,
         image_gen_task: 'text-to-image', // default, users can regenerate images and change it in image library
         prompt: prompt,
         aspect_ratio: '16:9', // default, users can regenerate images and change it in image library

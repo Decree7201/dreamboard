@@ -24,8 +24,7 @@ from models import request_models
 from models.image import image_gen_models
 from pydantic import BaseModel
 
-GEMINI_3_PRO_IMAGE_MODEL_NAME = "gemini-3-pro-image"
-GEMINI_3_PRO_IMAGE_MODEL_NAME_PREVIEW = "gemini-3-pro-image-preview"
+GEMINI_IMAGE_MODEL_NAME = "gemini-3.1-flash-image"
 
 
 class ImageRequest(BaseModel):
@@ -59,7 +58,7 @@ class ImageGenerationOperation(BaseModel):
   """
 
   id: str
-  image_model: str = GEMINI_3_PRO_IMAGE_MODEL_NAME
+  image_model: str = GEMINI_IMAGE_MODEL_NAME
   image_gen_task: str = "text-to-image"  # text-to-image, image-to-image
   prompt: str
   aspect_ratio: str = (

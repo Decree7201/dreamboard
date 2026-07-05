@@ -120,12 +120,7 @@
       </div>
     }
     @if (
-      (this.videoSettingsForm.get("videoModel")?.value === VEO_3_1_MODEL_NAME &&
-        this.videoSettingsForm.get("videoGenTask")?.value ===
-          "image-to-video") ||
-      (this.videoSettingsForm.get("videoModel")?.value ===
-        VEO_3_1_FAST_MODEL_NAME &&
-        this.videoSettingsForm.get("videoGenTask")?.value === "image-to-video")
+      this.videoSettingsForm.get("videoGenTask")?.value === "image-to-video"
     ) {
       <div class="info">
         <span
@@ -165,13 +160,7 @@
     }
 
     @if (
-      (this.videoSettingsForm.get("videoModel")?.value === VEO_3_1_MODEL_NAME &&
-        this.videoSettingsForm.get("videoGenTask")?.value ===
-          "reference-to-video") ||
-      (this.videoSettingsForm.get("videoModel")?.value ===
-        VEO_3_1_FAST_MODEL_NAME &&
-        this.videoSettingsForm.get("videoGenTask")?.value ===
-          "reference-to-video")
+      this.videoSettingsForm.get("videoGenTask")?.value === "reference-to-video"
     ) {
       <div class="info">
         <span
@@ -201,12 +190,7 @@
     }
 
     @if (
-      (this.videoSettingsForm.get("videoModel")?.value === VEO_3_1_MODEL_NAME &&
-        this.videoSettingsForm.get("videoGenTask")?.value ===
-          "video-extension") ||
-      (this.videoSettingsForm.get("videoModel")?.value ===
-        VEO_3_1_FAST_MODEL_NAME &&
-        this.videoSettingsForm.get("videoGenTask")?.value === "video-extension")
+      this.videoSettingsForm.get("videoGenTask")?.value === "video-extension"
     ) {
       <div class="info">
         <span
@@ -218,40 +202,6 @@
         <button mat-flat-button (click)="openAssetsSelectionDialog('videos')">
           <mat-icon>upload</mat-icon>
           Videos from Library
-        </button>
-      </div>
-    }
-
-    @if (
-      (this.videoSettingsForm.get("videoModel")?.value === VEO_3_MODEL_NAME &&
-        this.videoSettingsForm.get("videoGenTask")?.value ===
-          "image-to-video") ||
-      (this.videoSettingsForm.get("videoModel")?.value ===
-        VEO_3_FAST_MODEL_NAME &&
-        this.videoSettingsForm.get("videoGenTask")?.value === "image-to-video")
-    ) {
-      <div class="info">
-        <span
-          ><mat-icon>info</mat-icon> You can select a single image as reference
-          for your video.</span
-        >
-      </div>
-      <div class="image-to-video">
-        <div class="uploader-item">
-          <app-file-uploader-new
-            (fileUploadedEventNew)="addUploadedFile($event)"
-            (fileDeletedEventNew)="onAssetDeleted($event)"
-            [storyId]="this.storyId"
-            [sceneId]="scene.id"
-            [fileType]="getFileType('referenceImage')"
-            [enableMultipleFiles]="false"
-          ></app-file-uploader-new>
-          <span>Start</span>
-        </div>
-        <span>OR</span>
-        <button mat-flat-button (click)="openAssetsSelectionDialog('images')">
-          <mat-icon>upload</mat-icon>
-          Images from Library
         </button>
       </div>
     }

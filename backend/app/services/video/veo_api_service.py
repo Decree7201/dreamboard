@@ -39,14 +39,12 @@ class VeoAPIService:
     # Initialize the Generative AI client with project and location.
     print("OS Variable is: ", os.getenv("PROJECT_ID"))
 
-    location=os.getenv("LOCATION")
-    if location == "me-central1":
-      location = "us-central1"
-
     self.client = genai.Client(
         vertexai=True,
         project=os.getenv("PROJECT_ID"),
-        location=location,
+        # Veo is only available in us-central1, regardless of which region
+        # the backend service itself is deployed in.
+        location=os.getenv("VEO_MODEL_LOCATION", "us-central1"),
         http_options=types.HttpOptions(
             headers={"User-Agent": settings.USER_AGENT}
         ),
@@ -84,90 +82,51 @@ class VeoAPIService:
     for this_retry in range(retries):
       try:
         operation = None
-        if (
-            video_segment.video_model == video_request_models.VEO_3_MODEL_NAME
-            or video_segment.video_model
-            == video_request_models.VEO_3_FAST_MODEL_NAME
-        ):
-          # Image to Video in Veo 3.0
+        # Image to Video in Veo 3.1
+        if len(video_segment.seed_images) > 0:
           if len(video_segment.seed_images) == 1:
             operation = self.generate_video_single_image_to_video_operation(
                 output_gcs_uri, video_segment
             )
-          else:
-            # Text to Video generation in Veo 3.0
-            operation = self.generate_video_text_to_video_operation(
-                output_gcs_uri, video_segment
-            )
-        elif (
-            video_segment.video_model == video_request_models.VEO_3_1_MODEL_NAME
-            or video_segment.video_model
-            == video_request_models.VEO_3_1_FAST_MODEL_NAME
-        ):
-          # Image to Video in Veo 3.1
-          if len(video_segment.seed_images) > 0:
-            # Request with 1 image is the same as Veo 3.0
-            if len(video_segment.seed_images) == 1:
-              operation = self.generate_video_single_image_to_video_operation(
+          elif len(video_segment.seed_images) > 1:
+            # Multiple images support
+            if (
+                video_segment.video_gen_task
+                == video_request_models.VideoGenTasks.REFERENCE_TO_VIDEO.value
+            ):
+              operation = (
+                  self.generate_video_multiple_images_to_video_operation(
+                      output_gcs_uri, video_segment
+                  )
+              )
+              if isinstance(operation, tuple):
+                # For some reason this is a tuple...
+                operation = operation[0]
+            elif (
+                video_segment.video_gen_task
+                == video_request_models.VideoGenTasks.IMAGE_TO_VIDEO.value
+            ):
+              operation = (
+                  self.generate_video_first_last_frame_to_video_operation(
+                      output_gcs_uri, video_segment
+                  )
+              )
+              if isinstance(operation, tuple):
+                # For some reason this is a tuple...
+                operation = operation[0]
+
+        elif len(video_segment.selected_videos_for_extension) > 0:
+          # Video to Video extension
+          operation = (
+              self.generate_video_single_video_to_video_extension_operation(
                   output_gcs_uri, video_segment
               )
-            elif len(video_segment.seed_images) > 1:
-              # Workaround since new features are only supported in preview versions of the model
-              if (
-                  os.getenv("USE_PREVIEW_VIDEO_MODEL") == "True"
-                  and video_segment.video_model
-                  == video_request_models.VEO_3_1_MODEL_NAME
-              ):
-                video_segment.video_model = (
-                    video_request_models.VEO_3_1_MODEL_NAME_PREVIEW
-                )
-              elif (
-                  os.getenv("USE_PREVIEW_VIDEO_MODEL") == "True"
-                  and video_segment.video_model
-                  == video_request_models.VEO_3_1_FAST_MODEL_NAME
-              ):
-                video_segment.video_model = (
-                    video_request_models.VEO_3_1_FAST_MODEL_NAME_PREVIEW
-                )
-
-              # Multiple images support
-              if (
-                  video_segment.video_gen_task
-                  == video_request_models.VideoGenTasks.REFERENCE_TO_VIDEO.value
-              ):
-                operation = (
-                    self.generate_video_multiple_images_to_video_operation(
-                        output_gcs_uri, video_segment
-                    )
-                )
-                if isinstance(operation, tuple):
-                  # For some reason this is a tuple...
-                  operation = operation[0]
-              elif (
-                  video_segment.video_gen_task
-                  == video_request_models.VideoGenTasks.IMAGE_TO_VIDEO.value
-              ):
-                operation = (
-                    self.generate_video_first_last_frame_to_video_operation(
-                        output_gcs_uri, video_segment
-                    )
-                )
-                if isinstance(operation, tuple):
-                  # For some reason this is a tuple...
-                  operation = operation[0]
-
-          elif len(video_segment.selected_videos_for_extension) > 0:
-            # Video to Video extension
-            operation = (
-                self.generate_video_single_video_to_video_extension_operation(
-                    output_gcs_uri, video_segment
-                )
-            )
-          else:
-            # Text to Video generation
-            operation = self.generate_video_text_to_video_operation(
-                output_gcs_uri, video_segment
-            )
+          )
+        else:
+          # Text to Video generation
+          operation = self.generate_video_text_to_video_operation(
+              output_gcs_uri, video_segment
+          )
 
         # Return of no operation available
         if not operation:

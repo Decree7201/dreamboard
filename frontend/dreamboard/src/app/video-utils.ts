@@ -31,9 +31,6 @@ import { getNewImageSettings } from './image-utils';
 import { v4 as uuidv4 } from 'uuid';
 
 export const VEO_3_1_MODEL_NAME = `veo-3.1-generate-001`;
-export const VEO_3_1_FAST_MODEL_NAME = `veo-3.1-fast-generate-001`;
-export const VEO_3_MODEL_NAME = `veo-3.0-generate-001`;
-export const VEO_3_FAST_MODEL_NAME = `veo-3.0-fast-generate-001`;
 export const VIDEO_MODEL_MAX_LENGTH = 8;
 
 export function getNewVideoScene(existingScenesLen: number) {
@@ -137,61 +134,37 @@ export function getDurationInSecsOptionsByModelNameAndVideoGenTask(
   videoGenTask: string,
 ): SelectItem[] {
   let durationInSecsOptions: SelectItem[] = [];
-  if (
-    modelName === VEO_3_1_MODEL_NAME ||
-    modelName === VEO_3_1_FAST_MODEL_NAME
-  ) {
-    if (videoGenTask === 'text-to-video' || videoGenTask === 'image-to-video') {
-      durationInSecsOptions = [
-        {
-          displayName: '4 ',
-          value: '4',
-        },
-        {
-          displayName: '6 ',
-          value: '6',
-        },
-        {
-          displayName: '8 ',
-          value: '8',
-        },
-      ];
-    }
-    if (videoGenTask === 'reference-to-video') {
-      durationInSecsOptions = [
-        {
-          displayName: '8 ',
-          value: '8',
-        },
-      ];
-    }
-    if (videoGenTask === 'video-extension') {
-      durationInSecsOptions = [
-        {
-          displayName: '7 ',
-          value: '7',
-        },
-      ];
-    }
+  if (videoGenTask === 'text-to-video' || videoGenTask === 'image-to-video') {
+    durationInSecsOptions = [
+      {
+        displayName: '4 ',
+        value: '4',
+      },
+      {
+        displayName: '6 ',
+        value: '6',
+      },
+      {
+        displayName: '8 ',
+        value: '8',
+      },
+    ];
   }
-
-  if (modelName === VEO_3_MODEL_NAME || modelName === VEO_3_FAST_MODEL_NAME) {
-    if (videoGenTask === 'text-to-video' || videoGenTask === 'image-to-video') {
-      durationInSecsOptions = [
-        {
-          displayName: '4 ',
-          value: '4',
-        },
-        {
-          displayName: '6 ',
-          value: '6',
-        },
-        {
-          displayName: '8 ',
-          value: '8',
-        },
-      ];
-    }
+  if (videoGenTask === 'reference-to-video') {
+    durationInSecsOptions = [
+      {
+        displayName: '8 ',
+        value: '8',
+      },
+    ];
+  }
+  if (videoGenTask === 'video-extension') {
+    durationInSecsOptions = [
+      {
+        displayName: '7 ',
+        value: '7',
+      },
+    ];
   }
 
   return durationInSecsOptions;
@@ -202,18 +175,6 @@ export function getVideoModels() {
     {
       displayName: 'Veo 3.1',
       value: VEO_3_1_MODEL_NAME,
-    },
-    {
-      displayName: 'Veo 3.1 Fast',
-      value: VEO_3_1_FAST_MODEL_NAME,
-    },
-    {
-      displayName: 'Veo 3',
-      value: VEO_3_MODEL_NAME,
-    },
-    {
-      displayName: 'Veo 3 Fast',
-      value: VEO_3_FAST_MODEL_NAME,
     },
   ];
 
@@ -238,44 +199,6 @@ export function getVideoGenTasksByModelName(modelName: string): SelectItem[] {
       {
         displayName: 'Video Extension',
         value: 'video-extension',
-      },
-    ],
-    [VEO_3_1_FAST_MODEL_NAME]: [
-      {
-        displayName: 'Text to Video',
-        value: 'text-to-video',
-      },
-      {
-        displayName: 'Image to Video',
-        value: 'image-to-video',
-      },
-      {
-        displayName: 'Reference to Video',
-        value: 'reference-to-video',
-      },
-      {
-        displayName: 'Video Extension',
-        value: 'video-extension',
-      },
-    ],
-    [VEO_3_MODEL_NAME]: [
-      {
-        displayName: 'Text to Video',
-        value: 'text-to-video',
-      },
-      {
-        displayName: 'Image to Video',
-        value: 'image-to-video',
-      },
-    ],
-    [VEO_3_FAST_MODEL_NAME]: [
-      {
-        displayName: 'Text to Video',
-        value: 'text-to-video',
-      },
-      {
-        displayName: 'Image to Video',
-        value: 'image-to-video',
       },
     ],
   };
@@ -438,25 +361,14 @@ export function getMaxAllowedSelectedAssetsForSelection(
   videoModel: string,
   videoGenTask: string,
 ) {
-  if (
-    videoModel === VEO_3_1_MODEL_NAME ||
-    videoModel === VEO_3_1_FAST_MODEL_NAME
-  ) {
-    if (videoGenTask === 'image-to-video') {
-      return 2;
-    }
-    if (videoGenTask === 'reference-to-video') {
-      return 3;
-    }
-    if (videoGenTask === 'video-extension') {
-      return 1;
-    }
+  if (videoGenTask === 'image-to-video') {
+    return 2;
   }
-
-  if (videoModel === VEO_3_MODEL_NAME || videoModel === VEO_3_FAST_MODEL_NAME) {
-    if (videoGenTask === 'image-to-video') {
-      return 1;
-    }
+  if (videoGenTask === 'reference-to-video') {
+    return 3;
+  }
+  if (videoGenTask === 'video-extension') {
+    return 1;
   }
 
   return 0;

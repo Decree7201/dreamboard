@@ -66,10 +66,18 @@ grant_sa_roles() {
 
 
         local has_role
-        has_role=$(echo "$project_iam_policy" | jq --arg role "$role" --arg member "$member" \
-            '.bindings[] | select(.role == $role) | .members[] | select(. == $member)' )
+        has_role=$(echo "$project_iam_policy" | python3 -c '
+import json, sys
 
-          
+role, member = sys.argv[1], sys.argv[2]
+policy = json.load(sys.stdin)
+found = any(
+    b.get("role") == role and member in b.get("members", [])
+    for b in policy.get("bindings", [])
+)
+print("found" if found else "")
+' "$role" "$member")
+
         if [ -n "$has_role" ]; then
             echo "Role $role already granted to $member. Skipping."
         else
@@ -189,7 +197,7 @@ deploy_cloud_run_service() {
     --memory 16Gi \
     --cpu=4 \
     --no-allow-unauthenticated \
-    --set-env-vars PROJECT_ID=$GOOGLE_CLOUD_PROJECT,LOCATION=$LOCATION,GCS_BUCKET=$BUCKET_NAME,FIRESTORE_DB=$FIRESTORE_DB,USE_AUTH_MIDDLEWARE=True,USE_PREVIEW_VIDEO_MODEL=True,USE_PREVIEW_GEMINI_IMAGE_MODEL=True,USE_PREVIEW_GEMINI_IMAGE_MODEL=True,GEMINI_IMAGE_MODEL_LOCATION="global",USE_PREVIEW_GEMINI_MODEL=True,GEMINI_MODEL_LOCATION="global"
+    --set-env-vars PROJECT_ID=$GOOGLE_CLOUD_PROJECT,LOCATION=$LOCATION,GCS_BUCKET=$BUCKET_NAME,FIRESTORE_DB=$FIRESTORE_DB,USE_AUTH_MIDDLEWARE=True,VEO_MODEL_LOCATION="us-central1",GEMINI_IMAGE_MODEL_LOCATION="global",USE_PREVIEW_GEMINI_MODEL=True,GEMINI_MODEL_LOCATION="global"
     echo
 }
 

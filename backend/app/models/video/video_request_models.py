@@ -29,11 +29,6 @@ from pydantic import BaseModel, Field
 
 
 VEO_3_1_MODEL_NAME = "veo-3.1-generate-001"
-VEO_3_1_MODEL_NAME_PREVIEW = "veo-3.1-generate-preview"
-VEO_3_1_FAST_MODEL_NAME = "veo-3.1-fast-generate-001"
-VEO_3_1_FAST_MODEL_NAME_PREVIEW = "veo-3.1-fast-generate-preview"
-VEO_3_MODEL_NAME = "veo-3.0-generate-001"
-VEO_3_FAST_MODEL_NAME = "veo-3.0-fast-generate-001"
 
 
 class VideoTransition(Enum):

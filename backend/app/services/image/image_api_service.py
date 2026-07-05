@@ -287,11 +287,6 @@ class ImageAPIService:
             "GEMINI_IMAGE_MODEL_LOCATION"
         ),  # Nano Banana region is different...
     )
-    # Use preview models until release
-    if os.getenv("USE_PREVIEW_GEMINI_IMAGE_MODEL") == "True":
-      image_gen_operation.image_model = (
-          image_request_models.GEMINI_3_PRO_IMAGE_MODEL_NAME_PREVIEW
-      )
 
     contents = [image_gen_operation.prompt]
     # Add reference images if any

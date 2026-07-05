@@ -19,7 +19,7 @@
  *
  ***************************************************************************/
 
-export const GEMINI_3_PRO_IMAGE_MODEL_NAME = 'gemini-3-pro-image';
+export const GEMINI_IMAGE_MODEL_NAME = 'gemini-3.1-flash-image';
 
 export interface Image {
   id: string;

@@ -61,9 +61,6 @@ import {
   getMaxAllowedSelectedAssetsForSelection,
   invalidNumberOfAssetsForVideoGenTask,
   VEO_3_1_MODEL_NAME,
-  VEO_3_1_FAST_MODEL_NAME,
-  VEO_3_MODEL_NAME,
-  VEO_3_FAST_MODEL_NAME,
 } from '../../video-utils';
 import { getOutputMimeTypes } from '../../image-utils';
 import {
@@ -99,10 +96,6 @@ import { AssetsSelectionDialogComponent } from '../assets-selection-dialog/asset
 export class VideoSceneSettingsComponent implements AfterViewInit {
   @Input() scene!: VideoScene;
   @Input() storyId!: string;
-  VEO_3_1_MODEL_NAME: string = VEO_3_1_MODEL_NAME;
-  VEO_3_MODEL_NAME: string = VEO_3_MODEL_NAME;
-  VEO_3_1_FAST_MODEL_NAME: string = VEO_3_1_FAST_MODEL_NAME;
-  VEO_3_FAST_MODEL_NAME: string = VEO_3_FAST_MODEL_NAME;
   aspectRatioOptions: SelectItem[] = getAspectRatios();
   framesPerSecOptions: SelectItem[] = getFramesPerSecondOptions();
   imageMimeTypes: SelectItem[] = getOutputMimeTypes();
